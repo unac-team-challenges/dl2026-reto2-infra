@@ -47,7 +47,7 @@ microtest rápido (1 semilla)
 - **El investigador nunca sube a Kaggle ni toca `envios/`.** Entrega ideas medidas en `docs/investigacion/cola.md` y en una ficha de `docs/investigacion/experimentos/`.
 - **El revisor es el único que genera y sube envíos**, siempre con el OK explícito del humano en su terminal. Cuida el límite de 10 envíos diarios del equipo.
 - **Archivos compartidos:** cada rol edita solo sus filas de `cola.md` (el investigador agrega filas; el revisor cambia el estado). Ante un conflicto de git, gana la versión del revisor y el investigador vuelve a aplicar su cambio.
-- **Ningún agente aprueba ni hace merge de un PR**, ni hace push a `main` o `develop`.
+- **Un agente puede aprobar y hacer merge de un PR, también de uno que escribió él, solo con autorización humana explícita para ese PR (en la conversación o como comentario en el PR); esa autorización no vale para otro PR.** Nunca hace push a `main` o `develop`. Se anota en «Autorizado por» de la sección «Agente de IA» del PR.
 
 ## Calendario que manda
 

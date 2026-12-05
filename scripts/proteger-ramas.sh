@@ -3,9 +3,9 @@
 # Solo funciona si el repo es público o la organización tiene plan de pago
 # (GitHub Free no permite rulesets en repos privados).
 # Uso: bash scripts/proteger-ramas.sh owner/repo check1 [check2 ...]
-#   backend:  bash scripts/proteger-ramas.sh unac-team-challenges/dl2026-reto2-backend titulo-pr envios
-#   frontend: bash scripts/proteger-ramas.sh unac-team-challenges/dl2026-reto2-frontend titulo-pr web
-#   infra:    bash scripts/proteger-ramas.sh unac-team-challenges/dl2026-reto2-infra titulo-pr
+#   backend:  bash scripts/proteger-ramas.sh unac-team-challenges/dl2026-reto2-backend validar-titulo-pr validar-envios-y-bloquear-datos
+#   frontend: bash scripts/proteger-ramas.sh unac-team-challenges/dl2026-reto2-frontend validar-titulo-pr lint-tipos-build
+#   infra:    bash scripts/proteger-ramas.sh unac-team-challenges/dl2026-reto2-infra validar-titulo-pr
 set -euo pipefail
 REPO="${1:?uso: proteger-ramas.sh owner/repo check1 [check2 ...]}"
 shift
