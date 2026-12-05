@@ -36,7 +36,7 @@ scripts/salud.sh           temperatura, RAM y batería (0 ok · 1 precaución ·
 scripts/correr.sh          límites de CPU y memoria por rol: correr.sh <revisor|investigador> <comando>
 scripts/proteger-ramas.sh  reglas de protección de main y develop: proteger-ramas.sh owner/repo
 .githooks/pre-push         bloquea push directo a main y develop
-plantillas/                PR, issues y titulo-pr.yml: copias canónicas para cada repo
+plantillas/                PR, issues, titulo-pr.yml y etiquetar-conflicto.yml: copias canónicas para cada repo
 docs/metodologia/          flujo de ramas y PR, registro de envíos
 docs/agentes/              roles (revisor, investigador) y cuidado del equipo físico
 ```
@@ -48,8 +48,8 @@ Issue → rama `<tipo>/<issue>-<slug>` desde `develop` → PR con título `tipo(
 ## CI y despliegue
 
 - **Cada repo lleva su propio CI**, porque GitHub Actions corre desde el repo que dispara el evento: backend valida envíos y compila el núcleo; frontend compila y hace lint.
-- `plantillas/workflows/titulo-pr.yml` y las plantillas de PR e issues se **copian** en cada repo. Si cambias una aquí, cópiala a `backend` y `frontend`.
-- `proteger-ramas.sh` exige que el repo sea público o que la organización tenga plan de pago (GitHub Free no permite rulesets en repos privados). Los checks requeridos se pasan por argumento: `titulo-pr` y `envios` en backend, `titulo-pr` y `web` en frontend, `titulo-pr` en infra.
+- `plantillas/workflows/titulo-pr.yml`, `plantillas/workflows/etiquetar-conflicto.yml` y las plantillas de PR e issues se **copian** en cada repo. Si cambias una aquí, cópiala a `backend` y `frontend`.
+- `proteger-ramas.sh` exige que el repo sea público o que la organización tenga plan de pago (GitHub Free no permite rulesets en repos privados). Los checks requeridos se pasan por argumento: `validar-titulo-pr` y `validar-envios-y-bloquear-datos` en backend, `validar-titulo-pr` y `lint-tipos-build` en frontend, `validar-titulo-pr` en infra.
 - **Pendiente** (depende de la decisión D5, qué datos se publican): despliegue de la web en Vercel y descargables de Tauri y de la CLI en GitHub Releases. Notas en el repo frontend: `docs/mvp/08-despliegue.md` y `docs/mvp/09-decisiones.md` (N5, N6).
 
 ## Secretos

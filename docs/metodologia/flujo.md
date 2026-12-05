@@ -47,8 +47,8 @@ GitHub Free no permite reglas de protección en repos privados. Mientras el repo
 git config core.hooksPath .githooks   # una vez por clon: bloquea push directo a main y develop
 ```
 
-Cuando el repo pase a público (después del cierre de Kaggle, si el equipo lo decide), aplicar las reglas con [`../../scripts/proteger-ramas.sh`](../../scripts/proteger-ramas.sh). Activa en `main` y `develop`: PR obligatorio, 1 aprobación, conversaciones resueltas, check `titulo-pr` y sin push forzado ni borrado.
+Cuando el repo pase a público (después del cierre de Kaggle, si el equipo lo decide), aplicar las reglas con [`../../scripts/proteger-ramas.sh`](../../scripts/proteger-ramas.sh). Activa en `main` y `develop`: PR obligatorio, 1 aprobación, conversaciones resueltas, check `validar-titulo-pr` y sin push forzado ni borrado.
 
 ## Agentes de IA
 
-Ver [`../../AGENTS.md`](../../AGENTS.md). Resumen: nunca push a `main` ni a `develop`, pueden aprobar y hacer merge de PRs, sin atribución de IA en commits; el uso de IA se declara en el PR.
+Ver [`../agentes/README.md`](../agentes/README.md) y el `AGENTS.md` de cada repo. Resumen: nunca push a `main` ni a `develop`; pueden aprobar y hacer merge de PRs, también de uno propio, solo con autorización humana explícita para ese PR; sin atribución de IA en commits; el uso de IA se declara en el PR.
