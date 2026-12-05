@@ -26,7 +26,7 @@
 
 1. Con `public/datos.json` presente en local, el test de construcción debe pasar igual: intercepta `datos.json` y devuelve 404. (Task 1)
 2. `vite preview` responde `index.html` con 200 a rutas inexistentes; sin interceptar, el aviso diría «Unexpected token <» y no «HTTP 404». (Task 1)
-3. Al renombrar checks, los rulesets activos (`proteger-main`, `proteger-develop`) esperan los nombres viejos y ningún PR se podría fusionar. (Task 4)
+3. Al renombrar checks, `proteger-main` (en los 3 repos) sigue exigiendo los nombres viejos y el próximo PR `develop → main` o `fix/*` → `main` quedaría bloqueado. `proteger-develop` no exige checks ni aprobaciones (verificado el 2026-12-05), así que los PR a `develop` no se bloquean. (Task 4)
 4. `etiquetar-conflicto` debe quitar la etiqueta cuando el conflicto se resuelve, y no debe hacer checkout ni ejecutar código del PR. (Task 1)
 5. `ruff-y-pytest` no debe depender de Ollama ni de `datos.json`: si `pytest` los necesita, el job falla en CI aunque pase en local. (Task 2)
 
@@ -130,11 +130,11 @@ test("construcción: el bundle arranca y avisa que falta datos.json", async ({ p
 
 ### Task 4: Reglas de GitHub (requiere confirmación del humano)
 
-**Files:** ninguno; cambia los rulesets `proteger-main` y `proteger-develop` de backend y frontend (ids: backend 28823988/28823994, frontend 28824000/28824002) y, si existen, los de infra (comprobar con `gh api repos/unac-team-challenges/dl2026-reto2-infra/rulesets`).
+**Files:** ninguno; cambia solo `proteger-main` de backend (28823988), frontend (28824000) e infra (28824008). `proteger-develop` no exige checks y no se toca.
 
 - [ ] **Step 1: Leer** cada ruleset con `gh api repos/<repo>/rulesets/<id>` y anotar los contextos exigidos.
-- [ ] **Step 2: Pedir confirmación** al humano, mostrándole el cambio exacto por ruleset (`titulo-pr` → `validar-titulo-pr`, `envios` → `validar-envios-y-bloquear-datos`, `web` → `lint-tipos-build`). **No ejecutar sin su sí**: es un cambio de reglas de repos compartidos. Avisar de que los PR abiertos de otros que no se rebasen sobre `develop` no tendrán los checks nuevos y quedarán bloqueados.
-- [ ] **Step 3: Aplicar** con `gh api -X PUT repos/<repo>/rulesets/<id> --input -` solo cuando el humano diga cuándo (justo antes de fusionar los PR), cambiando únicamente los nombres de los contextos. Los jobs nuevos (`playwright-sobre-build`, `ruff-y-pytest`, `etiquetar-conflicto`) **no** se exigen en esta tanda.
+- [ ] **Step 2: Pedir confirmación** al humano, mostrándole el cambio exacto por ruleset (`titulo-pr` → `validar-titulo-pr`, `envios` → `validar-envios-y-bloquear-datos`, `web` → `lint-tipos-build`). **No ejecutar sin su sí**: es un cambio de reglas de repos compartidos. Hacerlo cuando los tres PR estén fusionados en `develop` y justo antes del siguiente PR a `main`; si se hace antes, un hotfix `fix/*` desde `main` (que aún tiene los workflows viejos) quedaría bloqueado.
+- [ ] **Step 3: Aplicar** con `gh api -X PUT repos/<repo>/rulesets/<id> --input -` solo cuando el humano diga cuándo (antes del siguiente PR a `main`), cambiando únicamente los nombres de los contextos. Los jobs nuevos (`playwright-sobre-build`, `ruff-y-pytest`, `etiquetar-conflicto`) **no** se exigen en esta tanda.
 - [ ] **Step 4: Verificar.** `gh pr checks` en cada PR: los checks exigidos aparecen resueltos y el PR queda fusionable. Reportar cada ruleset cambiado.
 
 ---

@@ -69,7 +69,7 @@ El nombre del check de GitHub es el del job (sin `name:`), para que coincida con
 
 ## Restricciones
 
-- El ruleset de `backend` (público) puede estar activo con los nombres viejos. Al renombrar hay que actualizar las reglas en GitHub en el mismo momento que se fusiona el PR, o el merge queda bloqueado.
+- Rulesets (verificado el 2026-12-05): `proteger-develop` no exige checks ni aprobaciones; `proteger-main` exige 1 aprobación y los nombres viejos de checks. Los PR a `develop` se fusionan sin tocar reglas. `proteger-main` se actualiza a los nombres nuevos antes del siguiente PR a `main`, no antes, para no bloquear un hotfix desde `main` que aún tiene los workflows viejos.
 - `etiquetar-conflicto` necesita permiso `pull-requests: write`. No debe hacer checkout ni ejecutar código del PR.
 
 ## Queda al constructor

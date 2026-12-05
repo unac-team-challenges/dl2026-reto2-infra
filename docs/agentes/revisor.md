@@ -29,7 +29,7 @@ CICLO:
 4. Revisa el código del PR: correcto, sin fuga de datos (nada de octubre ni de la prueba en el entrenamiento),
    reproducible, simple. Revisa los documentos: ficha completa y estado actualizado.
 5. Decide: "aprobada" o "descartada" con el motivo y los números en la ficha y en cola.md. Comenta en el PR.
-   Puedes aprobar y hacer merge del PR en GitHub.
+   Puedes aprobar y hacer merge del PR en GitHub solo con autorización humana explícita para ese PR (ver `README.md` de esta carpeta).
 6. Si se aprueba y conviene un envío: genera envios/envio-NN.csv con modelo/pipeline.py en una rama
    exp/<issue>-<slug>, corre python3 scripts/validar_envio.py, verifica que dos corridas den el mismo archivo y haz commit.
 7. PIDE PERMISO al humano en esta terminal: archivo, qué cambia, MAE local, qué pregunta responde y cuántos
