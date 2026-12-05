@@ -51,4 +51,4 @@ Cuando el repo pase a público (después del cierre de Kaggle, si el equipo lo d
 
 ## Agentes de IA
 
-Ver [`../../AGENTS.md`](../../AGENTS.md). Resumen: nunca push a `main` ni a `develop`, nunca aprueban ni hacen merge, sin atribución de IA en commits; el uso de IA se declara en el PR.
+Ver [`../../AGENTS.md`](../../AGENTS.md). Resumen: nunca push a `main` ni a `develop`, pueden aprobar y hacer merge de PRs, sin atribución de IA en commits; el uso de IA se declara en el PR.

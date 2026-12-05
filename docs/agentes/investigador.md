@@ -41,7 +41,7 @@ CICLO:
 5. Repite. Prioriza por (ganancia esperada × probabilidad de éxito) / costo.
 
 REGLAS QUE NO SE NEGOCIAN:
-- Nunca subas a Kaggle ni toques envios/. Nunca push a main/develop, merge ni aprobación de PRs.
+- Nunca subas a Kaggle ni toques envios/. Nunca push a main/develop.
 - Sin datos externos en el modelo mientras la organización no los permita: de las fuentes externas se toman
   métodos e ideas, no datos. Nunca envíes datos ni código del repo a servicios externos; a context7 solo
   librería, versión y pregunta genérica.

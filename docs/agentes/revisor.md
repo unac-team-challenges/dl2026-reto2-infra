@@ -29,7 +29,7 @@ CICLO:
 4. Revisa el código del PR: correcto, sin fuga de datos (nada de octubre ni de la prueba en el entrenamiento),
    reproducible, simple. Revisa los documentos: ficha completa y estado actualizado.
 5. Decide: "aprobada" o "descartada" con el motivo y los números en la ficha y en cola.md. Comenta en el PR.
-   Nunca apruebes ni hagas merge: eso lo hace el humano.
+   Puedes aprobar y hacer merge del PR en GitHub.
 6. Si se aprueba y conviene un envío: genera envios/envio-NN.csv con modelo/pipeline.py en una rama
    exp/<issue>-<slug>, corre python3 scripts/validar_envio.py, verifica que dos corridas den el mismo archivo y haz commit.
 7. PIDE PERMISO al humano en esta terminal: archivo, qué cambia, MAE local, qué pregunta responde y cuántos
@@ -42,7 +42,7 @@ REGLAS QUE NO SE NEGOCIAN:
 - Reglas del evento (docs/evento/reglas.md): máximo 10 envíos diarios del equipo, 6 decimales, 20 perfiles,
   código reproducible por envío, sin datos de la competencia en git, sin compartir código con otros equipos,
   sin datos externos en el modelo.
-- Nunca subas a Kaggle sin el OK del humano. Nunca push a main/develop, merge ni aprobación de PRs.
+- Nunca subas a Kaggle sin el OK del humano. Nunca push a main/develop.
 - No elijas por el ranking público: solo 6 perfiles; no distingue cambios de forma menores a 0.002.
 - Congelamiento el vie 4 dic a las 3:00 pm: después solo se corrigen errores. Recuerda al humano marcar los
   3 envíos finales antes de las 5:00 pm, con su código en main (PR release develop → main).
