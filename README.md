@@ -6,7 +6,7 @@ Es la **infraestructura** de un proyecto en tres repos:
 
 | Repo | Qué contiene |
 |---|---|
-| [dl2026-reto2-backend](https://github.com//) | Modelo, envíos, núcleo en Rust y exportador de `datos.json` |
+| [dl2026-reto2-backend](https://github.com//) | Modelo, envíos y exportador de `datos.json` |
 | [dl2026-reto2-frontend](https://github.com//) | MVP: web React + three.js y app de escritorio Tauri |
 | **dl2026-reto2-infra** (este) | Flujo, plantillas, scripts y protección de ramas |
 
