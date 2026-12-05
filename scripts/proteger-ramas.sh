@@ -4,7 +4,7 @@
 # (GitHub Free no permite rulesets en repos privados).
 # Uso: bash scripts/proteger-ramas.sh [owner/repo]
 set -euo pipefail
-REPO="${1:-unac-team-challenges/data-league-2026-reto-2}"
+REPO="${1:?uso: proteger-ramas.sh owner/repo}"
 
 regla() { # nombre, rama, métodos de merge permitidos (JSON)
   gh api -X POST "repos/$REPO/rulesets" --input - <<JSON
