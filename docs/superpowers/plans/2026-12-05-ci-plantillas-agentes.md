@@ -1,7 +1,5 @@
 # CI, plantillas de PR y regla de agentes: plan de implementación
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Renombrar y ampliar los checks de `frontend` y `backend`, añadir Playwright de construcción y etiquetado de conflictos, ajustar plantillas de PR y unificar la regla de agentes en los `CLAUDE.md` y en infra.
 
 **Architecture:** Un PR por repo (frontend, backend, infra), cada uno con su issue y su rama `ci/<issue>-<slug>` desde `develop`. Cada repo conserva un solo `ci.yml`; el nombre del check de GitHub es el id del job (sin `name:`). Infra va al final y guarda las copias canónicas.
